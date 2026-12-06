@@ -21,6 +21,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import linear.vendetta.vendetta.api.Helpers;
 
 import linear.vendetta.vendetta.api.dsl.CommandException;
@@ -120,8 +121,16 @@ public class PrimaryController {
     @FXML
     public void initialize() {
         addInputLine();
-        // TODO Task 10: redraw the plane when graphPane's width/height change
-        // TODO Task 10: drawPlane()
+        
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(graphPane.widthProperty());
+        clip.heightProperty().bind(graphPane.heightProperty());
+        graphPane.setClip(clip);
+
+        // Redraw when the window is resized, so the origin stays centered.
+        graphPane.widthProperty().addListener((obs, oldV, newV) -> drawPlane());
+        graphPane.heightProperty().addListener((obs, oldV, newV) -> drawPlane());
+        drawPlane();
     }
 
     /** Clear button (onAction="#onClear"). Resets everything. */
