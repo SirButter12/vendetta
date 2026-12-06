@@ -567,6 +567,14 @@ public class PrimaryController {
         return box;
     }
     
+    /** x, y, z for up to 3 unknowns; x1, x2, ... for more. */
+    private String unknownName(int index, int total) {
+        if (total <= 3) {
+            return new String[]{"x", "y", "z"}[index];
+        }
+        return "x" + (index + 1);
+    }
+    
     /**
      * API text -> display text. "R_1 -> R_1 + -3 * R_0"  becomes  "R2 → R2 - 3 * R1"
      * (rows numbered from 1, like on paper).
