@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -122,6 +123,7 @@ public class PrimaryController {
     public void initialize() {
         addInputLine();
         
+        // Nothing may be drawn outside the plane.
         Rectangle clip = new Rectangle();
         clip.widthProperty().bind(graphPane.widthProperty());
         clip.heightProperty().bind(graphPane.heightProperty());
@@ -350,7 +352,11 @@ public class PrimaryController {
         }
         matrixCells.remove(name);
         vectorCells.remove(name);
-
+        
+        if (!(value instanceof Vector pv && pv.getDimension() == 2)) {
+            plotted.remove(name);
+        }
+        
         HBox card;
         VBox target;
         if (value instanceof Matrix m) {
@@ -398,8 +404,26 @@ public class PrimaryController {
             grid.add(cells[i], 0, i);
         }
         vectorCells.put(name, cells);
-        // TODO Task 10: radio button (plot) for 2D vectors
-        return assembleCard(name, grid);
+        
+        HBox card = assembleCard(name, grid);
+        
+        // Radio button to plot the vector. Only 2D vectors get one.
+        // Without being ToggleGroup so several vectors can be plotted at the same time.
+        if (n == 2) {
+            RadioButton radio = new RadioButton();
+            radio.getStyleClass().add("vector-radio");
+            radio.setSelected(plotted.contains(name));
+            radio.setOnAction(ev -> {
+                if (radio.isSelected()) {
+                    plotted.add(name);
+                } else {
+                    plotted.remove(name);
+                }
+                drawPlane();
+            });
+            card.getChildren().add(radio);
+        }
+        return card;
     }
 
     private TextField newCell(double value, boolean editable) {
