@@ -11,115 +11,298 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 .root {
     -fx-font-family: "Segoe UI";
     -fx-font-size: 13px;
-    -fx-background-color: #0F1913;
 }
 
-.top-bar {
-    -fx-background-color: #14271B;
-    -fx-padding: 16px 22px;
-    -fx-spacing: 12px;
-    -fx-alignment: center-left;
-    -fx-border-color: transparent transparent #2B4533 transparent;
-    -fx-border-width: 0 0 1px 0;
+/* Hueco gris claro que se ve entre las areas */
+#rootPane {
+    -fx-background-color: #C9CCD1;
 }
 
-.brand-title {
-    -fx-font-size: 23px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #F0FDF4;
+/* ---------- ScrollPane: sin blanco ni gris por defecto ---------- */
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
 }
 
-.muted-text {
-    -fx-text-fill: #A8B9AC;
-    -fx-font-size: 12px;
+/* Barras de scroll finas y discretas */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar:vertical {
+    -fx-pref-width: 10px;
+}
+.scroll-bar:horizontal {
+    -fx-pref-height: 10px;
+}
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #5E7F4F;
+    -fx-background-insets: 1;
+    -fx-background-radius: 4;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: " ";
 }
 
-.io-panel,
-.matrix-card,
-.result-panel {
-    -fx-background-color: #1B3021;
-    -fx-background-radius: 12px;
-    -fx-border-color: #304C37;
-    -fx-border-radius: 12px;
-    -fx-border-width: 1px;
-    -fx-padding: 14px;
+/* ---------- panel: verde oscuro de cada area ---------- */
+.panel {
+    -fx-background-color: #1F3A14;
+    -fx-text-fill: white;
+}
+/* inputScroll es un ScrollPane con clase panel */
+.scroll-pane.panel {
+    -fx-background: transparent;
+    -fx-background-color: #1F3A14;
+    -fx-background-insets: 0;
+}
+.panel .label {
+    -fx-text-fill: white;
 }
 
-.section-title {
+.panel-title {
+    -fx-text-fill: white;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #D9FBE3;
+    -fx-alignment: center;
 }
 
-.button {
-    -fx-background-color: #2E8B57;
+/* ---------- Botones Clear / Compile / Help ---------- */
+.tool-button {
+    -fx-background-color: #D9DCE0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-text-fill: #3A3D42;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.tool-button:hover {
+    -fx-background-color: #E6E8EB;
+}
+.tool-button:pressed {
+    -fx-background-color: #C4C7CC;
+}
+.tool-button:focused {
+    -fx-background-color: #D9DCE0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+.tool-button:hover:focused {
+    -fx-background-color: #E6E8EB;
+}
+
+/* ---------- Plano cartesiano ---------- */
+.graph-pane {
+    -fx-background-color: white;
+}
+
+/* ---------- Tarjetas (A = [ ... ]) ---------- */
+.card {
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+.card-name {
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-background-radius: 8px;
-    -fx-padding: 9px 16px;
-    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-min-width: 30px;
+    -fx-text-overrun: clip;
 }
 
-.button:hover {
-    -fx-background-color: #38A866;
-}
-
-.button:pressed {
-    -fx-background-color: #216B41;
-}
-
-.text-field,
-.combo-box,
-.spinner {
-    -fx-background-color: #23392A;
-    -fx-background-radius: 7px;
-    -fx-border-color: #3B5B43;
-    -fx-border-radius: 7px;
-    -fx-text-fill: #F0FDF4;
-}
-
-.label {
-    -fx-text-fill: #E5F0E8;
-}
-
-.result-area {
-    -fx-control-inner-background: #14251A;
-    -fx-text-fill: #DDF7E4;
-    -fx-highlight-fill: #2E8B57;
+/* Celdas: sin fondo, sin borde, sin resplandor azul */
+.text-field.cell-field,
+.text-field.cell-readonly {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+    -fx-padding: 2 2 2 2;
+    -fx-pref-width: 44px;
+    -fx-min-width: 44px;
+    -fx-highlight-fill: #5E7F4F;
     -fx-highlight-text-fill: white;
-    -fx-background-radius: 8px;
-    -fx-border-color: #304C37;
-    -fx-border-radius: 8px;
+}
+.text-field.cell-field:focused,
+.text-field.cell-readonly:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-faint-focus-color: transparent;
+    -fx-focus-color: transparent;
+}
+/* Linea verde suave en la celda que estas editando */
+.text-field.cell-field:focused {
+    -fx-border-color: transparent transparent #9CCC65 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.text-field.cell-readonly {
+    -fx-text-fill: #C5D3BF;
 }
 
-.cartesian-pane {
-    -fx-background-color: #F8FAFC;
-    -fx-background-radius: 12px;
-    -fx-border-color: #D7E3DA;
-    -fx-border-radius: 12px;
-    -fx-border-width: 1px;
+/* Corchetes: borde blanco de 2 px en 3 lados (arriba derecha abajo izquierda) */
+.bracket-left,
+.bracket-right {
+    -fx-background-color: transparent;
+    -fx-border-color: white;
+    -fx-border-style: solid;
+    -fx-min-width: 8px;
+    -fx-pref-width: 8px;
+    -fx-max-width: 8px;
+}
+.bracket-left {
+    -fx-border-width: 2 0 2 2;
+}
+.bracket-right {
+    -fx-border-width: 2 2 2 0;
 }
 
-
-.separator .line {
-    -fx-border-color: #304C37;
-    -fx-border-width: 1px 0 0 0;
+/* ---------- Radio de cada vector 2D ---------- */
+.radio-button.vector-radio {
+    -fx-text-fill: white;
+    -fx-padding: 0 0 0 6;
 }
-/* ---- Classes from INTERFACE.md section 11 (minimal version, Adrian can restyle) ---- */
-.panel { -fx-background-color: #1f4d3a; -fx-text-fill: white; }
-.panel .scroll-pane, .panel .scroll-pane > .viewport { -fx-background-color: transparent; }
-.panel-title { -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: center; }
-.tool-button { -fx-background-color: #d9d9d9; -fx-text-fill: #222; -fx-background-radius: 0; }
-.graph-pane { -fx-background-color: white; }
-.card { -fx-spacing: 4; -fx-alignment: center-left; }
-.card-name { -fx-text-fill: white; -fx-font-weight: bold; }
-.cell-field, .cell-readonly { -fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center; -fx-pref-width: 45; -fx-border-width: 0; }
-.cell-readonly { -fx-opacity: 0.8; }
-.field-error { -fx-border-color: #ff5555; -fx-border-width: 1; }
-.bracket-left { -fx-border-color: white; -fx-border-width: 2 0 2 2; }
-.bracket-right { -fx-border-color: white; -fx-border-width: 2 2 2 0; }
-.command-line { -fx-background-color: transparent; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-color: transparent transparent white transparent; -fx-border-style: dotted; }
-.output-command { -fx-text-fill: white; -fx-font-weight: bold; }
-.output-value, .output-value .label { -fx-text-fill: white; -fx-padding: 0 0 0 12; }
-.output-error { -fx-text-fill: #ffb3b3; -fx-padding: 0 0 0 12; }
-.text-field { -fx-text-fill: #000000 }
+.vector-radio .radio {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 20;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+    -fx-padding: 4;
+}
+.vector-radio .dot {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 20;
+    -fx-padding: 4;
+}
+.vector-radio:selected .dot {
+    -fx-background-color: white;
+}
+.vector-radio:focused .radio {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* ---------- Input: lineas de comandos ---------- */
+.text-field.command-line {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent white transparent;
+    -fx-border-style: dotted;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 6 2 4 2;
+    -fx-highlight-fill: #5E7F4F;
+    -fx-highlight-text-fill: white;
+}
+.text-field.command-line:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-faint-focus-color: transparent;
+    -fx-focus-color: transparent;
+}
+
+/* ---------- Output ---------- */
+.output-command {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.output-value {
+    -fx-text-fill: white;
+    -fx-padding: 0 0 0 12;
+}
+.output-value .label {
+    -fx-text-fill: white;
+}
+.output-error {
+    -fx-text-fill: #FF8A80;
+    -fx-padding: 0 0 0 12;
+}
+
+/* ---------- Menu de ayuda (boton Help) ---------- */
+.help-button {
+    -fx-padding: 0 6 0 10;
+}
+.help-button .arrow {
+    -fx-background-color: #3A3D42;
+}
+
+.context-menu {
+    -fx-background-color: #1F3A14;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #5E7F4F;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+}
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+}
+.context-menu .menu-item .label {
+    -fx-text-fill: white;
+}
+.context-menu .menu-item:focused {
+    -fx-background-color: #2F5A47;
+}
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: white;
+}
+.context-menu .menu .right-container .arrow,
+.context-menu .menu-item .right-container .arrow {
+    -fx-background-color: white;
+}
+.menu-item.help-item {
+    -fx-padding: 8 12 8 12;
+}
+.menu-item.help-item:focused {
+    -fx-background-color: transparent;
+}
+.help-text {
+    -fx-text-fill: white;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2;
+}
+
+/* ============================================================
+   field-error: SIEMPRE AL FINAL. Le gana a cell-field y a
+   command-line, tambien cuando tienen el foco.
+   ============================================================ */
+.field-error,
+.field-error:focused,
+.text-field.cell-field.field-error,
+.text-field.cell-field.field-error:focused,
+.text-field.command-line.field-error,
+.text-field.command-line.field-error:focused {
+    -fx-background-color: rgba(229, 57, 53, 0.25);
+    -fx-border-color: #E53935;
+    -fx-border-style: solid;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+}
