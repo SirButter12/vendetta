@@ -20,6 +20,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import linear.vendetta.vendetta.api.Helpers;
 
 import linear.vendetta.vendetta.api.dsl.CommandException;
@@ -83,6 +84,9 @@ public class PrimaryController {
     /** Pixels per unit on the Cartesian plane (one grid square). */
     private static final int SCALE = 15;
 
+    /** Color of the vector arrows and their names. */
+    private static final Color ARROW_COLOR = Color.web("#E53935");
+    
     /** Accepted commands, in the order the user entered them. */
     private final List<String> commands = new ArrayList<>();
 
@@ -103,6 +107,9 @@ public class PrimaryController {
 
     /** The active (last) Input line. */
     private TextField currentLine;
+    
+    /** Pixels per unit used by the last drawPlane() (shrinks if a vector is too big to fit). */
+    private double planeScale = SCALE;
 
     // FXML entry points
 
