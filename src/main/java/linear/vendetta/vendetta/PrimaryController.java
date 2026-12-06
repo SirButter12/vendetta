@@ -10,6 +10,7 @@ import java.util.Set;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -29,6 +30,7 @@ import linear.vendetta.vendetta.api.dsl.CommandException;
 import linear.vendetta.vendetta.api.dsl.CompiledResult;
 import linear.vendetta.vendetta.api.dsl.Interpreter;
 import linear.vendetta.vendetta.api.linear_algebra.Matrix;
+import linear.vendetta.vendetta.api.linear_algebra.SolutionVector;
 import linear.vendetta.vendetta.api.linear_algebra.Vector;
 
 /**
@@ -442,7 +444,7 @@ public class PrimaryController {
         card.getStyleClass().add("card");
         return card;
     }
-
+    
     private Region bracket(String styleClass) {
         Region r = new Region();
         r.getStyleClass().add(styleClass);
@@ -503,6 +505,9 @@ public class PrimaryController {
      * Double -> Label with Vector.formatNumber, anything else -> Label with toString().
      */
     private Node toDisplay(Object result) {
+        if (result instanceof SolutionVector sv) {
+            return buildSolution(sv);
+        }
         if (result instanceof Matrix m) {
             return buildBracketed(m);
         }
@@ -527,6 +532,50 @@ public class PrimaryController {
         HBox box = new HBox(4, bracket("bracket-left"), grid, bracket("bracket-right"));
         box.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         return box;
+    }
+    
+    /** Puts any grid between a left and a right bracket. */
+    private HBox withBrackets(GridPane grid) {
+        HBox box = new HBox(4, bracket("bracket-left"), grid, bracket("bracket-right"));
+        box.setAlignment(Pos.CENTER_LEFT);
+        return box;
+    }
+    
+    /**
+     * Result of gaussJordan: one line per row operation (R2 → R2 - 3 * R1 ...)
+     * and below them  [x; y] = [-1; 1]  with brackets, like the mock-up.
+     */
+    private Node buildSolution(SolutionVector solution) {
+        VBox box = new VBox(2);
+        for (String step : solution.getSteps()) {
+            box.getChildren().add(new Label(prettyStep(step)));
+        }
+
+        int n = solution.getDimension();
+        GridPane names = new GridPane();
+        GridPane values = new GridPane();
+        names.setVgap(2);
+        values.setVgap(2);
+        for (int i = 0; i < n; i++) {
+            names.add(new Label(unknownName(i, n)), 0, i);
+            values.add(new Label(Helpers.formatNumber(solution.get(i))), 0, i);
+        }
+
+        HBox equation = new HBox(6, withBrackets(names), new Label("="), withBrackets(values));
+        equation.setAlignment(Pos.CENTER_LEFT);
+        box.getChildren().add(equation);
+        return box;
+    }
+    
+    /**
+     * API text -> display text. "R_1 -> R_1 + -3 * R_0"  becomes  "R2 → R2 - 3 * R1"
+     * (rows numbered from 1, like on paper).
+     */
+    private String prettyStep(String raw) {
+        String text = java.util.regex.Pattern.compile("R_(\\d+)")
+                .matcher(raw.strip())
+                .replaceAll(m -> "R" + (Integer.parseInt(m.group(1)) + 1));
+        return text.replace("<->", "\u2194").replace("->", "\u2192").replace("+ -", "- ");
     }
 
     /** Adds to outputBox: the command ("output-command") and below it the result ("output-value"). */
