@@ -11,11 +11,13 @@ import java.util.Map;
 import java.util.Set;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -226,6 +228,75 @@ public class PrimaryController {
 
         // 6. plane
         drawPlane();
+    }
+    
+    // Menu bar
+
+    /** File -> Exit. */
+    @FXML
+    private void onExit() {
+        Platform.exit();
+    }
+
+    /**
+     * Menu items that TYPE something at the caret of the active Input line
+     * (operators and functions). The text comes from the item's userData;
+     * a "|" marks where the caret ends up, e.g. "det(|)".
+     */
+    @FXML
+    private void onInsert(ActionEvent event) {
+        String snippet = snippetOf(event);
+        if (snippet == null) {
+            return;
+        }
+        int caret = snippet.indexOf('|');
+        String text = snippet.replace("|", "");
+        int pos = currentLine.getCaretPosition();
+        currentLine.insertText(pos, text);
+        currentLine.requestFocus();
+        currentLine.positionCaret(caret >= 0 ? pos + caret : pos + text.length());
+    }
+
+    /**
+     * Menu items that REPLACE the active Input line with a template
+     * ("NAME = Matrix(2, 2)"). NAME becomes the first free letter A..Z.
+     * The user can edit it and then presses Enter.
+     */
+    @FXML
+    private void onInsertLine(ActionEvent event) {
+        String snippet = snippetOf(event);
+        if (snippet == null) {
+            return;
+        }
+        String text = snippet.replace("NAME", nextFreeName());
+        currentLine.setText(text);
+        currentLine.requestFocus();
+        currentLine.positionCaret(text.length());
+    }
+
+    /** The userData of the MenuItem that fired the event, or null. */
+    private String snippetOf(ActionEvent event) {
+        if (event.getSource() instanceof MenuItem item && item.getUserData() != null) {
+            return item.getUserData().toString();
+        }
+        return null;
+    }
+
+    /** First single letter A..Z not used by a card, by memory or by an accepted command. */
+    private String nextFreeName() {
+        for (char c = 'A'; c <= 'Z'; c++) {
+            String name = String.valueOf(c);
+            boolean used = Interpreter.getMemory().containsKey(name) || cards.containsKey(name);
+            for (String command : commands) {
+                if (name.equals(extractName(command))) {
+                    used = true;
+                }
+            }
+            if (!used) {
+                return name;
+            }
+        }
+        return "X1";
     }
 
     // Input lines
