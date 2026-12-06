@@ -632,13 +632,12 @@ public class PrimaryController {
      * (planeScale) so every selected arrow stays visible.
      */
     private void drawPlane() {
-        // TODO Task 10.1 (+ clip to graphPane's size, Task 10.3)
         graphPane.getChildren().clear();
 
         double w = graphPane.getWidth();
         double h = graphPane.getHeight();
         if (w < 20 || h < 20) {
-            return;     // not laid out yet
+            return; 
         }
         double cx = w / 2.0;
         double cy = h / 2.0;
@@ -731,7 +730,6 @@ public class PrimaryController {
      * Pixel position: (centerX + x * SCALE, centerY - y * SCALE)
      */
     private void drawVector(String name, double x, double y) {
-        // TODO Task 10.2
         double cx = graphPane.getWidth() / 2.0;
         double cy = graphPane.getHeight() / 2.0;
         double tipX = cx + x * planeScale;
