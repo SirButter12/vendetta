@@ -19,8 +19,6 @@ import linear.vendetta.vendetta.api.linear_algebra.Vector;
 /**
  * Controller of primary.fxml.
  *
- * Behavior: INTERFACE.md. Step-by-step tasks: TASKS_MATTHEWS.md. API: README.md.
- *
  * DO NOT import java.util.* : Vector would clash with java.util.Vector.
  *
  * Note: javafx.scene.Node is used here for UI nodes. The API also has a class

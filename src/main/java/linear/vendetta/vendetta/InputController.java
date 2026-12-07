@@ -29,7 +29,7 @@ import linear.vendetta.vendetta.api.linear_algebra.Vector;
 
 /**
  *
- * @author Alex
+ * @author Matthew Lincz
  */
 public class InputController {
 
@@ -374,6 +374,13 @@ public class InputController {
         return values;
     }
 
+    /**
+     * It reads a cell or throws error
+     * @param name 
+     * @param cell what cell
+     * @param where which cell
+     * @return the text 
+     */
     private double readCell(String name, TextField cell, String where) {
         try {
             return Interpreter.evaluateEntry(cell.getText());

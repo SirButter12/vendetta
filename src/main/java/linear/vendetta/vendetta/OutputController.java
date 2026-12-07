@@ -21,7 +21,7 @@ import linear.vendetta.vendetta.api.linear_algebra.Vector;
 
 /**
  *
- * @author Alex
+ * @author Matthew Lincz
  */
 public class OutputController {
 
