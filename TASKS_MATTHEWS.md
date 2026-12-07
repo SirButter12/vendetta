@@ -1,6 +1,6 @@
 # Matthews's tasks: the controller
 
-File: `src/main/java/linear/vendetta/vendetta/PrimaryController.java`
+File: `src/main/java/linear/vendetta/vendetta/controllers/PrimaryController.java`
 
 Read first:
 

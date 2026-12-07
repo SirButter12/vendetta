@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
-import linear.vendetta.vendetta.api.Helpers;
-import linear.vendetta.vendetta.api.dsl.CompiledResult;
-import linear.vendetta.vendetta.api.dsl.Interpreter;
-import linear.vendetta.vendetta.api.linear_algebra.Matrix;
-import linear.vendetta.vendetta.api.linear_algebra.SolutionVector;
-import linear.vendetta.vendetta.api.linear_algebra.Vector;
+import linear.vendetta.vendetta.model.Helpers;
+import linear.vendetta.vendetta.model.dsl.CompiledResult;
+import linear.vendetta.vendetta.model.dsl.Interpreter;
+import linear.vendetta.vendetta.model.linear_algebra.Matrix;
+import linear.vendetta.vendetta.model.linear_algebra.SolutionVector;
+import linear.vendetta.vendetta.model.linear_algebra.Vector;
 
 /**
  * Console version of Vendetta. Started with {@code App --console}.

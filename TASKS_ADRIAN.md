@@ -1,6 +1,6 @@
 # Adrian's tasks: the FXML in Scene Builder
 
-Files: `primary.fxml` and `vendetta.css` in `src/main/resources/linear/vendetta/vendetta/`.
+Files: `primary.fxml` and `vendetta.css` in `src/main/resources/linear/vendetta/vendetta/view/`.
 
 Read first: `INTERFACE.md`, especially **section 1 (layout)** and **section 11 (fx:id, onAction and style class names you must use)**.
 

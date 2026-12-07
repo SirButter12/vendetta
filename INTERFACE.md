@@ -185,7 +185,7 @@ Display helpers: `helpers.formatNumber`, `Matrix.convertToMatrix(Vector)` (vecto
 Matthews and Adrian must use **exactly** these names. If one of you changes a name, tell the other. If the FXML references an `onAction` method the controller doesn't have, the app crashes on startup.
 
 **Controller:** `linear.vendetta.vendetta.PrimaryController`
-**FXML:** `src/main/resources/linear/vendetta/vendetta/primary.fxml`
+**FXML:** `src/main/resources/linear/vendetta/vendetta/view/primary.fxml`
 **Stylesheet:** `vendetta.css` (same folder)
 
 ### fx:id

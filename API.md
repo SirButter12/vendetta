@@ -44,7 +44,7 @@ The API remembers variables (`A`, `B`, `M2`...) between calls. That memory is sh
 
 ## 1.2 The only methods you need
 
-### `Interpreter` (package `api.dsl`), all static
+### `Interpreter` (package `model.dsl`), all static
 
 | Method | What it does | When the UI uses it |
 |---|---|---|
@@ -55,20 +55,20 @@ The API remembers variables (`A`, `B`, `M2`...) between calls. That memory is sh
 | `getMemory()` | The map `name → value` of every variable | Drawing vectors on the plane |
 | `resetMemory()` | Deletes every variable; only `pi` and `e` are left | Clear button |
 
-### `CompiledResult` (package `api.dsl`)
+### `CompiledResult` (package `model.dsl`)
 
 | Method | Returns |
 |---|---|
 | `getCommand()` | The command text you passed |
 | `getResult()` | The value (`Double`, `Vector`, `Matrix`, `SolutionVector` or `PolarForm`) as `Object` |
 
-### `helpers` (package `api`)
+### `helpers` (package `model`)
 
 | Method | What it does |
 |---|---|
 | `formatNumber(double x)` | The official way to show a number: `2.0 → "2"`, `1/3 → "0.3333"`, `-0 → "0"`. Always uses `.` |
 
-### `Matrix` and `Vector` (package `api.linear_algebra`)
+### `Matrix` and `Vector` (package `model.linear_algebra`)
 
 Indexes start at **0**.
 
@@ -82,7 +82,7 @@ Indexes start at **0**.
 | `vector.getDimension()` | Number of components |
 | `vector.get(i)` | One component |
 
-### `SolutionVector` (package `api.linear_algebra`)
+### `SolutionVector` (package `model.linear_algebra`)
 
 It's what `gaussJordan(A, b)` returns. It **is** a `Vector` (it extends it), so everything above works on it. It also has:
 
@@ -165,13 +165,13 @@ A command goes through three stages:
 
 ## 2.2 Packages and classes
 
-### `linear.vendetta.vendetta.api`
+### `linear.vendetta.vendetta.model`
 
 | Class | Purpose |
 |---|---|
 | `helpers` | Static utilities: argument checks for language functions, `formatNumber`, the text of row operations |
 
-### `linear.vendetta.vendetta.api.dsl`
+### `linear.vendetta.vendetta.model.dsl`
 
 | Class | Public use? | Purpose |
 |---|---|---|
@@ -186,7 +186,7 @@ A command goes through three stages:
 | `evaluators/VectorEvaluator` | internal | `cross project length direction polarV polarize` |
 | `evaluators/MathEvaluator` | internal | Trig, logs, `sqrt`, `mod` |
 
-### `linear.vendetta.vendetta.api.linear_algebra`
+### `linear.vendetta.vendetta.model.linear_algebra`
 
 | Class | Purpose |
 |---|---|
