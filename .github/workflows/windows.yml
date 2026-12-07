@@ -1,0 +1,43 @@
+name: Windows build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build the runtime image (jlink)
+        run: mvn -B clean javafx:jlink
+
+      - name: Build Vendetta.exe (jpackage)
+        run: jpackage --type app-image --name Vendetta --runtime-image target/vendetta --module linear.vendetta.vendetta/linear.vendetta.vendetta.App --icon vendetta.ico --app-version 0.3.0 --vendor "Vendetta team" --dest dist
+
+      - name: Zip
+        run: Compress-Archive -Path dist/Vendetta -DestinationPath Vendetta-windows.zip
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vendetta-windows
+          path: dist/Vendetta
+
+      - name: Attach the zip to the release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Vendetta-windows.zip
