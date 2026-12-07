@@ -717,21 +717,26 @@ public class PrimaryController {
         List<String> names = new ArrayList<>(plotted);
         Collections.sort(names);
         Map<String, Vector> toDraw = new LinkedHashMap<>();
-        double maxAbs = 0;
+        double maxX = 0;
+        double maxY = 0;
         for (String name : names) {
             Object value = Interpreter.getMemory().get(name);
             if (value instanceof Vector v && v.getDimension() == 2
                     && Double.isFinite(v.get(0)) && Double.isFinite(v.get(1))) {
                 toDraw.put(name, v);
-                maxAbs = Math.max(maxAbs, Math.max(Math.abs(v.get(0)), Math.abs(v.get(1))));
+                maxX = Math.max(maxX, Math.abs(v.get(0)));
+                maxY = Math.max(maxY, Math.abs(v.get(1)));
             }
         }
 
-        // the SCALE px per unit, or less if a vector would go out of the plane
-        double half = Math.min(w, h) / 2.0 - 20;
+        double halfW = Math.max(w / 2.0 - 30, 10);
+        double halfH = Math.max(h / 2.0 - 30, 10);
         planeScale = SCALE;
-        if (maxAbs * SCALE > half) {
-            planeScale = half / maxAbs;
+        if (maxX > 0) {
+            planeScale = Math.min(planeScale, halfW / maxX);
+        }
+        if (maxY > 0) {
+            planeScale = Math.min(planeScale, halfH / maxY);
         }
 
         // for rhe grid a line every `step` units, never closer than 12 px
@@ -758,6 +763,12 @@ public class PrimaryController {
                 if (y >= 0 && y <= h) {
                     graphPane.getChildren().add(gridLine(0, y, w, y));
                 }
+            }
+            if (step > 1) {
+                // zoomed out: sense of scale given
+                Text scaleNote = axisName("1 square = " + step + " units", 8, h - 8);
+                scaleNote.setFill(Color.web("#555555"));
+                graphPane.getChildren().add(scaleNote);
             }
         }
 
@@ -798,7 +809,7 @@ public class PrimaryController {
 
     /**
      * Red arrow from the origin to (x, y) with the name next to the tip.
-     * Pixel position: (centerX + x * SCALE, centerY - y * SCALE)
+     * Pixel position: (centerX + x * planeScale, centerY - y * planeScale)
      */
     private void drawVector(String name, double x, double y) {
         double cx = graphPane.getWidth() / 2.0;
